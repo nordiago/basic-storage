@@ -11,7 +11,6 @@ import com.khazoda.basicstorage.storage.CrateNetworkManager;
 import com.khazoda.basicstorage.storage.CrateSlot;
 import com.khazoda.basicstorage.util.BlockUtils;
 import com.khazoda.basicstorage.util.NumberFormatter;
-import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.item.PlayerInventoryStorage;
@@ -26,6 +25,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -71,7 +71,6 @@ public class CrateBlock extends BaseEntityBlock {
   public static final EnumProperty<FrontAndTop> ORIENTATION = BlockStateProperties.ORIENTATION;
   public static final Properties defaultSettings = getCrateSettings();
   private static Random random;
-  public static final MapCodec<CrateBlock> CODEC = simpleCodec(CrateBlock::new);
 
   public CrateBlock(Properties settings) {
     super(settings);
@@ -84,7 +83,7 @@ public class CrateBlock extends BaseEntityBlock {
   }
 
   private static Properties getCrateSettings() {
-    return Properties.of().sound(SoundType.WOOD).pushReaction(PushReaction.BLOCK).instrument(NoteBlockInstrument.BASS).mapColor(MapColor.WOOD).strength(1f);
+    return Properties.of().sound(SoundType.WOOD).pushReaction(PushReaction.IMMOVEABLE).instrument(NoteBlockInstrument.BASS).mapColor(MapColor.WOOD).strength(1f);
   }
 
   /**
@@ -248,7 +247,7 @@ public class CrateBlock extends BaseEntityBlock {
         t.abort();
         return;
       }
-      player.getInventory().placeItemBackInInventory(item.toStack(extracted));
+      player.getInventory().placeItemBackInInventory(item.toStack(extracted), Prediction.SERVER_ONLY);
       t.commit();
 
       if (extracted == 1)
@@ -451,10 +450,5 @@ public class CrateBlock extends BaseEntityBlock {
     } else {
       return 0;
     }
-  }
-
-  @Override
-  public MapCodec<CrateBlock> codec() {
-    return CODEC;
   }
 }

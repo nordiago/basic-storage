@@ -2,7 +2,6 @@ package com.khazoda.basicstorage.block;
 
 import com.khazoda.basicstorage.storage.CrateNetworkDebug;
 import com.khazoda.basicstorage.storage.CrateNetworkManager;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -24,12 +23,11 @@ import org.jetbrains.annotations.Nullable;
 
 public class CrateConnectorBlock extends Block {
 
-  public static final MapCodec<CrateConnectorBlock> CODEC = simpleCodec(CrateConnectorBlock::new);
   public static final Properties defaultSettings = getCrateSettings();
 
 
   private static Properties getCrateSettings() {
-    return Properties.of().sound(SoundType.WOOD).pushReaction(PushReaction.BLOCK).instrument(NoteBlockInstrument.BASS).mapColor(MapColor.WOOD).strength(1f);
+    return Properties.of().sound(SoundType.WOOD).pushReaction(PushReaction.IMMOVEABLE).instrument(NoteBlockInstrument.BASS).mapColor(MapColor.WOOD).strength(1f);
   }
 
   public CrateConnectorBlock(Properties settings) {
@@ -38,11 +36,6 @@ public class CrateConnectorBlock extends Block {
 
   public CrateConnectorBlock() {
     this(defaultSettings);
-  }
-
-  @Override
-  public MapCodec<CrateConnectorBlock> codec() {
-    return CODEC;
   }
 
   @Override

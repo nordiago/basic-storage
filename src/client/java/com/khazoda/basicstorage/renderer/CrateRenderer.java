@@ -132,9 +132,9 @@ public class CrateRenderer implements BlockEntityRenderer<CrateBlockEntity, Crat
   /* Red exclamation mark above crate if it's not registered to a network */
   private void renderNotice(PoseStack matrices, SubmitNodeCollector queue, int light) {
     matrices.pushPose();
-    matrices.mulPose(Axis.XP.rotationDegrees(180));
+    matrices.rotateDegrees(Axis.XP, 180);
     matrices.translate(0.1f, -0.1f, -0.05f);
-    matrices.mulPose(Axis.ZP.rotationDegrees(25));
+    matrices.rotateDegrees(Axis.ZP, 25);
     matrices.scale(0.05f, 0.05f, 0.05f);
     String text = "!";
     queue.submitText(matrices, -textRenderer.width(text) / 2f, -10, textRenderer.split(FormattedText.of(text), 128).getFirst(), false, DisplayMode.POLYGON_OFFSET, light, 0xFFFF1111, 0, 0);
@@ -161,7 +161,7 @@ public class CrateRenderer implements BlockEntityRenderer<CrateBlockEntity, Crat
 
       float rotAmp = 2.5f * ease;
       float rotZ = (float) Math.sin(shakeFreq * 0.5f) * rotAmp;
-      matrices.mulPose(Axis.ZP.rotationDegrees(rotZ));
+      matrices.rotateDegrees(Axis.ZP, rotZ);
     }
 
     matrices.translate(0f, 0.125f, 0f);
@@ -180,7 +180,7 @@ public class CrateRenderer implements BlockEntityRenderer<CrateBlockEntity, Crat
     if (state.cachedOrderedText == null || state.cachedFormattedCount == null) return;
 
     matrices.pushPose();
-    matrices.mulPose(Axis.XP.rotationDegrees(180));
+    matrices.rotateDegrees(Axis.XP, 180);
     matrices.translate(0f, 0.21f, -0.01f);
     matrices.scale(0.02f, 0.02f, 0.02f);
 
@@ -226,46 +226,46 @@ public class CrateRenderer implements BlockEntityRenderer<CrateBlockEntity, Crat
     matrices.translate(0.5, 0.5, 0.5);
     switch (orientation) {
       case NORTH_UP:
-        matrices.mulPose(Axis.YP.rotationDegrees(180));
+        matrices.rotateDegrees(Axis.YP, 180);
         break;
       case SOUTH_UP:
         break;
       case EAST_UP:
-        matrices.mulPose(Axis.YP.rotationDegrees(90));
+        matrices.rotateDegrees(Axis.YP, 90);
         break;
       case WEST_UP:
-        matrices.mulPose(Axis.YP.rotationDegrees(270));
+        matrices.rotateDegrees(Axis.YP, 270);
         break;
       case UP_NORTH:
-        matrices.mulPose(Axis.YP.rotationDegrees(0));
-        matrices.mulPose(Axis.XP.rotationDegrees(270));
+        matrices.rotateDegrees(Axis.YP, 0);
+        matrices.rotateDegrees(Axis.XP, 270);
         break;
       case UP_EAST:
-        matrices.mulPose(Axis.YP.rotationDegrees(270));
-        matrices.mulPose(Axis.XP.rotationDegrees(270));
+        matrices.rotateDegrees(Axis.YP, 270);
+        matrices.rotateDegrees(Axis.XP, 270);
         break;
       case UP_SOUTH:
-        matrices.mulPose(Axis.YP.rotationDegrees(180));
-        matrices.mulPose(Axis.XP.rotationDegrees(270));
+        matrices.rotateDegrees(Axis.YP, 180);
+        matrices.rotateDegrees(Axis.XP, 270);
         break;
       case UP_WEST:
-        matrices.mulPose(Axis.YP.rotationDegrees(90));
-        matrices.mulPose(Axis.XP.rotationDegrees(270));
+        matrices.rotateDegrees(Axis.YP, 90);
+        matrices.rotateDegrees(Axis.XP, 270);
         break;
       case DOWN_NORTH:
-        matrices.mulPose(Axis.YP.rotationDegrees(180));
-        matrices.mulPose(Axis.XP.rotationDegrees(90));
+        matrices.rotateDegrees(Axis.YP, 180);
+        matrices.rotateDegrees(Axis.XP, 90);
         break;
       case DOWN_EAST:
-        matrices.mulPose(Axis.YP.rotationDegrees(90));
-        matrices.mulPose(Axis.XP.rotationDegrees(90));
+        matrices.rotateDegrees(Axis.YP, 90);
+        matrices.rotateDegrees(Axis.XP, 90);
         break;
       case DOWN_SOUTH:
-        matrices.mulPose(Axis.XP.rotationDegrees(90));
+        matrices.rotateDegrees(Axis.XP, 90);
         break;
       case DOWN_WEST:
-        matrices.mulPose(Axis.YP.rotationDegrees(270));
-        matrices.mulPose(Axis.XP.rotationDegrees(90));
+        matrices.rotateDegrees(Axis.YP, 270);
+        matrices.rotateDegrees(Axis.XP, 90);
         break;
     }
     matrices.translate(0, 0, 0.51);

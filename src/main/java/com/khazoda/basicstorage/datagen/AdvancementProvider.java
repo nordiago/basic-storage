@@ -27,61 +27,60 @@ public class AdvancementProvider extends FabricAdvancementProvider {
     AdvancementHolder packRat = Advancement.Builder.advancement()
         .parent(Identifier.fromNamespaceAndPath("minecraft", "story/mine_stone"))
         .display(
-            BlockRegistry.CRATE_BLOCK,
+            BlockRegistry.CRATE_BLOCK.asItem(),
             Component.translatable("advancement.basicstorage.pack_rat.title"),
             Component.translatable("advancement.basicstorage.pack_rat.desc"),
-            null,
             AdvancementType.TASK,
             true,
             true,
             false
         )
         .addCriterion("has_crate", InventoryChangeTrigger.TriggerInstance.hasItems(BlockRegistry.CRATE_BLOCK))
-        .save(consumer, Constants.ID("pack_rat").toString());
+        .build(Constants.ID("pack_rat"));
+    consumer.accept(packRat);
 
     AdvancementHolder foundation = Advancement.Builder.advancement()
         .parent(packRat)
         .display(
-            BlockRegistry.CRATE_STATION_FRAME_BLOCK,
+            BlockRegistry.CRATE_STATION_FRAME_BLOCK.asItem(),
             Component.translatable("advancement.basicstorage.empty_frame.title"),
             Component.translatable("advancement.basicstorage.empty_frame.desc"),
-            null,
             AdvancementType.TASK,
             true,
             true,
             false
         )
         .addCriterion("has_frame", InventoryChangeTrigger.TriggerInstance.hasItems(BlockRegistry.CRATE_STATION_FRAME_BLOCK))
-        .save(consumer, Constants.ID("empty_frame").toString());
+        .build(Constants.ID("empty_frame"));
+    consumer.accept(foundation);
 
     AdvancementHolder organization = Advancement.Builder.advancement()
         .parent(foundation)
         .display(
-            BlockRegistry.CRATE_STATION_BLOCK,
+            BlockRegistry.CRATE_STATION_BLOCK.asItem(),
             Component.translatable("advancement.basicstorage.eye_for_organization.title"),
             Component.translatable("advancement.basicstorage.eye_for_organization.desc"),
-            null,
             AdvancementType.GOAL,
             true,
             true,
             false
         )
         .addCriterion("transformed", CriterionRegistry.STATION_TRANSFORMED.createCriterion(new com.khazoda.basicstorage.advancement.StationTransformedCriterion.Conditions(java.util.Optional.empty())))
-        .save(consumer, Constants.ID("eye_for_organization").toString());
+        .build(Constants.ID("eye_for_organization"));
+    consumer.accept(organization);
 
-    Advancement.Builder.advancement()
+    consumer.accept(Advancement.Builder.advancement()
         .parent(organization)
         .display(
-            BlockRegistry.CRATE_CONNECTOR_BLOCK,
+            BlockRegistry.CRATE_CONNECTOR_BLOCK.asItem(),
             Component.translatable("advancement.basicstorage.nodal_networking.title"),
             Component.translatable("advancement.basicstorage.nodal_networking.desc"),
-            null,
             AdvancementType.TASK,
             true,
             true,
             false
         )
         .addCriterion("has_connector", InventoryChangeTrigger.TriggerInstance.hasItems(BlockRegistry.CRATE_CONNECTOR_BLOCK))
-        .save(consumer, Constants.ID("nodal_networking").toString());
+        .build(Constants.ID("nodal_networking")));
   }
 }

@@ -64,7 +64,7 @@ public class CrateItemSpecialRenderer implements SpecialModelRenderer<ItemStack>
 
         if ((displayContext == ItemDisplayContext.GUI || displayContext == ItemDisplayContext.GROUND || displayContext.firstPerson()) && hasContents) {
             matrices.translate(0.5f, 0.5f, 0.5f);
-            matrices.mulPose(Axis.XP.rotationDegrees(90));
+            matrices.rotateDegrees(Axis.XP, 90);
             matrices.translate(-0.5f, -0.5f, -0.5f);
         }
 
@@ -86,7 +86,7 @@ public class CrateItemSpecialRenderer implements SpecialModelRenderer<ItemStack>
 
             if (innerItemState.usesBlockLight()) {
                 /* Proper Block */
-                matrices.mulPose(Axis.XP.rotationDegrees(90));
+                matrices.rotateDegrees(Axis.XP, 90);
                 matrices.scale(1.25f, 1.25f, 1.25f);
                 matrices.translate(0f, 0.23f, 0f);
             } else {

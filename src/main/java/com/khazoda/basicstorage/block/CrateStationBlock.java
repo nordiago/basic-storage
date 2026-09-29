@@ -8,7 +8,6 @@ import com.khazoda.basicstorage.registry.BlockRegistry;
 import com.khazoda.basicstorage.registry.SoundRegistry;
 import com.khazoda.basicstorage.storage.CrateNetworkDebug;
 import com.khazoda.basicstorage.storage.CrateNetworkManager;
-import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -68,8 +67,7 @@ import java.util.List;
  */
 public class CrateStationBlock extends BaseEntityBlock {
 
-  public static final MapCodec<CrateStationBlock> CODEC = simpleCodec(CrateStationBlock::new);
-  public static final Properties defaultSettings = Properties.of().sound(SoundType.WOOD).strength(3.5f).pushReaction(PushReaction.BLOCK).instrument(NoteBlockInstrument.BASS).mapColor(MapColor.WOOD);
+  public static final Properties defaultSettings = Properties.of().sound(SoundType.WOOD).strength(3.5f).pushReaction(PushReaction.IMMOVEABLE).instrument(NoteBlockInstrument.BASS).mapColor(MapColor.WOOD);
   public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
   public CrateStationBlock(Properties settings) {
@@ -298,11 +296,6 @@ public class CrateStationBlock extends BaseEntityBlock {
   @Override
   protected int getAnalogOutputSignal(BlockState state, Level world, BlockPos pos, Direction direction) {
     return AbstractContainerMenu.getRedstoneSignalFromContainer((CrateStationBlockEntity) world.getBlockEntity(pos));
-  }
-
-  @Override
-  public MapCodec<CrateStationBlock> codec() {
-    return CODEC;
   }
 
   private static int getThroughputTextColor(double inRate) {

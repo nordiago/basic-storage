@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "basicstorage:crate"
+        "recipes": "basicstorage:crate"
       },
       "trigger": "minecraft:recipe_unlocked"
     },
