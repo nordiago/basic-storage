@@ -3,7 +3,7 @@ package com.khazoda.basicstorage.command;
 import com.khazoda.basicstorage.storage.CrateNetworkManager;
 import com.khazoda.basicstorage.storage.NetworkFileManager;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
@@ -14,6 +14,7 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
 
 import java.util.List;
@@ -21,7 +22,7 @@ import java.util.List;
 public class CrateCommand {
   public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
     dispatcher.register(Commands.literal("basicstorage")
-            .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_MODERATOR))
+            .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_MODERATOR)))
             .then(Commands.literal("networks")
                 .then(Commands.literal("heal").executes(context -> {
                   ServerLevel level = context.getSource().getLevel();
@@ -57,8 +58,8 @@ public class CrateCommand {
                   context.getSource().sendFailure(Component.literal("§eYou will need to manually recalculate networks area by area."));
                   context.getSource().sendFailure(Component.literal("§7To confirm, use: §f/basicstorage networks reset CONFIRM"));
                   return 0;
-                }).then(Commands.argument("confirmation", StringArgumentType.word()).executes(context -> {
-                  String confirmation = StringArgumentType.getString(context, "confirmation");
+                }).then(Commands.argument("confirmation", StringArgument.word()).executes(context -> {
+                  String confirmation = StringArgument.getString(context, "confirmation");
 
                   if (!confirmation.equals("CONFIRM")) {
                     context.getSource().sendFailure(Component.literal("§cInvalid confirmation. Type exactly: §fCONFIRM"));

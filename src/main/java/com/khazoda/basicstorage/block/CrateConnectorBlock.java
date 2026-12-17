@@ -11,7 +11,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -27,7 +27,7 @@ public class CrateConnectorBlock extends Block {
 
 
   private static Properties getCrateSettings() {
-    return Properties.of().sound(SoundType.WOOD).pushReaction(PushReaction.IMMOVEABLE).instrument(NoteBlockInstrument.BASS).mapColor(MapColor.WOOD).strength(1f);
+    return Properties.of().sound(BlockSoundSets.WOOD).pushReaction(PushReaction.IMMOVEABLE).instrument(NoteBlockInstrument.BASS).mapColor(MapColor.WOOD).strength(1f);
   }
 
   public CrateConnectorBlock(Properties settings) {

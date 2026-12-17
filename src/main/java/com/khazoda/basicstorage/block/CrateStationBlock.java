@@ -34,7 +34,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -67,7 +67,7 @@ import java.util.List;
  */
 public class CrateStationBlock extends BaseEntityBlock {
 
-  public static final Properties defaultSettings = Properties.of().sound(SoundType.WOOD).strength(3.5f).pushReaction(PushReaction.IMMOVEABLE).instrument(NoteBlockInstrument.BASS).mapColor(MapColor.WOOD);
+  public static final Properties defaultSettings = Properties.of().sound(BlockSoundSets.WOOD).strength(3.5f).pushReaction(PushReaction.IMMOVEABLE).instrument(NoteBlockInstrument.BASS).mapColor(MapColor.WOOD);
   public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
   public CrateStationBlock(Properties settings) {

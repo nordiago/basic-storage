@@ -36,6 +36,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -83,7 +84,7 @@ public class CrateBlock extends BaseEntityBlock {
   }
 
   private static Properties getCrateSettings() {
-    return Properties.of().sound(SoundType.WOOD).pushReaction(PushReaction.IMMOVEABLE).instrument(NoteBlockInstrument.BASS).mapColor(MapColor.WOOD).strength(1f);
+    return Properties.of().sound(BlockSoundSets.WOOD).pushReaction(PushReaction.IMMOVEABLE).instrument(NoteBlockInstrument.BASS).mapColor(MapColor.WOOD).strength(1f);
   }
 
   /**

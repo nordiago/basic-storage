@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -24,7 +24,7 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class CrateStationFrameBlock extends Block {
-  public static final Properties defaultSettings = Properties.of().sound(SoundType.WOOD).strength(2.5f).pushReaction(PushReaction.PUSH_PULL).instrument(NoteBlockInstrument.BASS).mapColor(MapColor.WOOD);
+  public static final Properties defaultSettings = Properties.of().sound(BlockSoundSets.WOOD).strength(2.5f).pushReaction(PushReaction.PUSH_PULL).instrument(NoteBlockInstrument.BASS).mapColor(MapColor.WOOD);
 
   public CrateStationFrameBlock(Properties settings) {
     super(settings);
